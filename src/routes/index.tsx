@@ -187,7 +187,8 @@ const rates: Record<string, { rows: Row[]; note?: string }> = {
 
 function Rates() {
   const tabs = Object.keys(rates);
-  const [tab, setTab] = useState(tabs[0]);
+  const current = rates[tabs[0] as string]!;
+  const [tab, setTab] = useState<string>(tabs[0] ?? "Gym");
   return (
     <section id="rates" className="clip-angle-t bg-surface pb-24 pt-32">
       <div className="mx-auto max-w-5xl px-5">
@@ -210,7 +211,7 @@ function Rates() {
               </tr>
             </thead>
             <tbody>
-              {rates[tab].rows.map((r) => (
+              {(rates[tab] ?? current).rows.map((r: Row) => (
                 <tr key={r.item} className="border-b border-border last:border-0">
                   <td className="p-4 font-semibold">{r.item}</td>
                   <td className="p-4 font-display text-2xl text-primary">{r.member}</td>
@@ -300,8 +301,8 @@ function Contact() {
         <p className="mt-6 text-lg">Got it! We'll get back to you. Want it faster? <a href={PHONE} className="text-primary underline">Call {PHONE_LABEL}</a>.</p>
       ) : (
         <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
-          <div><input name="name" placeholder="Name" className={input} maxLength={100} />{errors.name && <p className="mt-1 text-sm text-primary">{errors.name}</p>}</div>
-          <div><input name="phone" type="tel" placeholder="Phone" className={input} maxLength={20} />{errors.phone && <p className="mt-1 text-sm text-primary">{errors.phone}</p>}</div>
+          <div><input name="name" placeholder="Name" className={input} maxLength={100} />{errors["name"] && <p className="mt-1 text-sm text-primary">{errors["name"]}</p>}</div>
+          <div><input name="phone" type="tel" placeholder="Phone" className={input} maxLength={20} />{errors["phone"] && <p className="mt-1 text-sm text-primary">{errors["phone"]}</p>}</div>
           <select name="interest" className={input} defaultValue="Membership">
             {["Membership", "Personal Training", "Basketball", "Pickleball"].map((o) => <option key={o}>{o}</option>)}
           </select>
