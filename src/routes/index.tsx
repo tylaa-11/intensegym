@@ -60,7 +60,8 @@ function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
-        <a href="#home" className="font-display text-2xl uppercase">
+        <a href="#home" className="flex items-center gap-2 font-display text-2xl uppercase">
+          <img src={logo.url} alt="" className="h-10 w-10" />
           Intense<span className="text-primary"> Gym</span>
         </a>
         <nav className="hidden gap-8 md:flex">
@@ -255,12 +256,10 @@ function Gallery() {
       <div className="mx-auto max-w-7xl px-5">
         <SectionTitle kicker="Gallery" title="Inside the iron." />
         <div className="grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4">
-          <Placeholder label="Gym floor · red power racks" className="col-span-2 row-span-2" />
-          <Placeholder label="Turf sled lane" className="col-span-2" />
-          <Placeholder label="Gold lucky-cat mascot" className="row-span-2" />
-          <Placeholder label="Spartan barbell logo" />
-          <Placeholder label="Basketball half court" />
-          <Placeholder label="Pickleball court" className="col-span-2" />
+          <img src={gymFloor.url} alt="Gym floor with red machines" className="col-span-2 row-span-2 h-full w-full border border-border object-cover" />
+          <img src={weights.url} alt="Free weights and benches" className="col-span-2 h-full w-full border border-border object-cover" />
+          <img src={turf.url} alt="Turf sled lane" className="col-span-2 h-full w-full border border-border object-cover" />
+          <img src={court.url} alt="Intense Gym mural wall over the basketball and pickleball court" className="col-span-2 h-full w-full border border-border object-cover md:col-span-4" />
         </div>
       </div>
     </section>
@@ -345,6 +344,7 @@ function Footer() {
     <footer className="border-t-4 border-primary bg-surface">
       <div className="mx-auto grid max-w-7xl gap-6 px-5 py-12 md:grid-cols-3">
         <div>
+          <img src={logo.url} alt="Intense Gym logo" className="mb-3 h-24 w-24" />
           <p className="font-display text-3xl uppercase">Intense<span className="text-primary"> Gym</span></p>
           <p className="font-display uppercase italic text-muted-foreground">Light Weight Baby</p>
         </div>
