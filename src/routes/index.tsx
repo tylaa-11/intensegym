@@ -95,15 +95,14 @@ function Hero() {
           <h1 className="text-[22vw] leading-[0.85] md:text-[11rem]">
             Intense<br /><span className="text-primary">Gym</span>
           </h1>
-          <img src={logo.url} alt="Intense Gym spartan logo" className="w-full" />
-
+          <p className="mt-4 font-display text-3xl uppercase italic tracking-wide md:text-5xl">“Light Weight Baby”</p>
           <p className="mt-4 max-w-md text-lg text-muted-foreground">BF Resort Village's home of heavy lifting, hoops and pickleball. Las Piñas City.</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a href="#contact" className={btnRed}>Join Now</a>
             <a href={PHONE} className={btnGhost}>Call Us</a>
           </div>
         </div>
-        <Placeholder label="Spartan-helmet barbell logo" className="aspect-square w-full" />
+        <img src={logo.url} alt="Intense Gym spartan logo" className="aspect-square w-full border border-border object-cover" />
       </div>
     </section>
   );
