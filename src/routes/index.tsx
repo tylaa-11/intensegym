@@ -1,6 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
+import gymFloor from "@/assets/image.png.asset.json";
+import court from "@/assets/image-2.png.asset.json";
+import weights from "@/assets/image-3.png.asset.json";
+import turf from "@/assets/image-4.png.asset.json";
+import logo from "@/assets/image-5.png.asset.json";
 
 const TITLE = "Intense Gym Las Piñas – 24-hour gym, basketball & pickleball in BF Resort Village";
 const DESC =
@@ -30,14 +35,6 @@ const btn = "clip-btn inline-flex items-center justify-center px-7 py-3 font-dis
 const btnRed = `${btn} bg-primary text-primary-foreground hover:brightness-110`;
 const btnGhost = `${btn} border-2 border-foreground text-foreground hover:bg-foreground hover:text-background`;
 
-function Placeholder({ label, className = "" }: { label: string; className?: string }) {
-  return (
-    <div className={`placeholder-img relative flex items-end overflow-hidden border border-border ${className}`} role="img" aria-label={label}>
-      <span className="absolute left-0 top-0 h-1 w-16 bg-primary" />
-      <span className="m-4 font-display text-sm uppercase tracking-widest text-muted-foreground">{label}</span>
-    </div>
-  );
-}
 
 function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
   return (
@@ -98,7 +95,8 @@ function Hero() {
           <h1 className="text-[22vw] leading-[0.85] md:text-[11rem]">
             Intense<br /><span className="text-primary">Gym</span>
           </h1>
-          <p className="mt-4 font-display text-3xl uppercase italic tracking-wide md:text-5xl">“Light Weight Baby”</p>
+          <img src={logo.url} alt="Intense Gym spartan logo" className="w-full" />
+
           <p className="mt-4 max-w-md text-lg text-muted-foreground">BF Resort Village's home of heavy lifting, hoops and pickleball. Las Piñas City.</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a href="#contact" className={btnRed}>Join Now</a>
