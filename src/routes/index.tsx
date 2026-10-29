@@ -1,6 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
+import gymFloor from "@/assets/image.png.asset.json";
+import court from "@/assets/image-2.png.asset.json";
+import weights from "@/assets/image-3.png.asset.json";
+import turf from "@/assets/image-4.png.asset.json";
+import logo from "@/assets/image-5.png.asset.json";
 
 const TITLE = "Intense Gym Las Piñas – 24-hour gym, basketball & pickleball in BF Resort Village";
 const DESC =
@@ -30,14 +35,6 @@ const btn = "clip-btn inline-flex items-center justify-center px-7 py-3 font-dis
 const btnRed = `${btn} bg-primary text-primary-foreground hover:brightness-110`;
 const btnGhost = `${btn} border-2 border-foreground text-foreground hover:bg-foreground hover:text-background`;
 
-function Placeholder({ label, className = "" }: { label: string; className?: string }) {
-  return (
-    <div className={`placeholder-img relative flex items-end overflow-hidden border border-border ${className}`} role="img" aria-label={label}>
-      <span className="absolute left-0 top-0 h-1 w-16 bg-primary" />
-      <span className="m-4 font-display text-sm uppercase tracking-widest text-muted-foreground">{label}</span>
-    </div>
-  );
-}
 
 function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
   return (
@@ -63,7 +60,8 @@ function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
-        <a href="#home" className="font-display text-2xl uppercase">
+        <a href="#home" className="flex items-center gap-2 font-display text-2xl uppercase">
+          <img src={logo.url} alt="" className="h-10 w-10" />
           Intense<span className="text-primary"> Gym</span>
         </a>
         <nav className="hidden gap-8 md:flex">
@@ -105,7 +103,7 @@ function Hero() {
             <a href={PHONE} className={btnGhost}>Call Us</a>
           </div>
         </div>
-        <Placeholder label="Spartan-helmet barbell logo" className="aspect-square w-full" />
+        <img src={logo.url} alt="Intense Gym spartan logo" className="aspect-square w-full border border-border object-cover" />
       </div>
     </section>
   );
@@ -258,12 +256,10 @@ function Gallery() {
       <div className="mx-auto max-w-7xl px-5">
         <SectionTitle kicker="Gallery" title="Inside the iron." />
         <div className="grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4">
-          <Placeholder label="Gym floor · red power racks" className="col-span-2 row-span-2" />
-          <Placeholder label="Turf sled lane" className="col-span-2" />
-          <Placeholder label="Gold lucky-cat mascot" className="row-span-2" />
-          <Placeholder label="Spartan barbell logo" />
-          <Placeholder label="Basketball half court" />
-          <Placeholder label="Pickleball court" className="col-span-2" />
+          <img src={gymFloor.url} alt="Gym floor with red machines" className="col-span-2 row-span-2 h-full w-full border border-border object-cover" />
+          <img src={weights.url} alt="Free weights and benches" className="col-span-2 h-full w-full border border-border object-cover" />
+          <img src={turf.url} alt="Turf sled lane" className="col-span-2 h-full w-full border border-border object-cover" />
+          <img src={court.url} alt="Intense Gym mural wall over the basketball and pickleball court" className="col-span-2 h-full w-full border border-border object-cover md:col-span-4" />
         </div>
       </div>
     </section>
@@ -348,6 +344,7 @@ function Footer() {
     <footer className="border-t-4 border-primary bg-surface">
       <div className="mx-auto grid max-w-7xl gap-6 px-5 py-12 md:grid-cols-3">
         <div>
+          <img src={logo.url} alt="Intense Gym logo" className="mb-3 h-24 w-24" />
           <p className="font-display text-3xl uppercase">Intense<span className="text-primary"> Gym</span></p>
           <p className="font-display uppercase italic text-muted-foreground">Light Weight Baby</p>
         </div>
