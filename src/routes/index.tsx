@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import gymFloor from "@/assets/image.png.asset.json";
-import court from "@/assets/image-2.png.asset.json";
-import weights from "@/assets/image-3.png.asset.json";
-import turf from "@/assets/image-4.png.asset.json";
+import gymPhoto from "@/assets/intense-photo-refresh/gym-floor.asset.json";
+import racksPhoto from "@/assets/intense-photo-refresh/court.asset.json";
+import courtPhoto from "@/assets/intense-photo-refresh/mural.asset.json";
+import weightsPhoto from "@/assets/intense-photo-refresh/weights.asset.json";
 import logo from "@/assets/image-5.png.asset.json";
 
 const TITLE = "Intense Gym Las Piñas – 24-hour gym, basketball & pickleball in BF Resort Village";
@@ -85,25 +85,24 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="home" className="grit clip-angle-b relative overflow-hidden pb-28 pt-16 md:pt-24">
-      <div className="chevrons absolute -right-20 top-10 h-40 w-[28rem] rotate-12 opacity-20" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-[1.2fr_1fr]">
-        <div>
+    <section id="home" className="relative isolate overflow-hidden border-b border-border py-20 md:py-28">
+      <img src={gymPhoto.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-45" />
+      <div className="absolute inset-0 bg-background/55" />
+      <div className="relative mx-auto max-w-7xl px-5">
+        <div className="max-w-4xl">
           <div className="mb-6 flex flex-wrap gap-3">
             <span className="clip-btn bg-primary px-4 py-1 font-display uppercase tracking-wider">Open 24 Hours</span>
             <span className="clip-btn border border-foreground px-4 py-1 font-display uppercase tracking-wider">Walk-ins 8AM–10PM</span>
           </div>
-          <h1 className="text-[22vw] leading-[0.85] md:text-[11rem]">
+          <h1 className="text-[22vw] leading-[0.85] sm:text-8xl md:text-[11rem]">
             Intense<br /><span className="text-primary">Gym</span>
           </h1>
-          <p className="mt-4 font-display text-3xl uppercase italic tracking-wide md:text-5xl">“Light Weight Baby”</p>
           <p className="mt-4 max-w-md text-lg text-muted-foreground">BF Resort Village's home of heavy lifting, hoops and pickleball. Las Piñas City.</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a href="#contact" className={btnRed}>Join Now</a>
             <a href={PHONE} className={btnGhost}>Call Us</a>
           </div>
         </div>
-        <img src={logo.url} alt="Intense Gym spartan logo" className="aspect-square w-full border border-border object-cover" />
       </div>
     </section>
   );
@@ -111,13 +110,15 @@ function Hero() {
 
 function Access() {
   return (
-    <section className="-mt-10 relative z-10">
+    <section className="relative isolate overflow-hidden border-b border-border">
+      <img src={racksPhoto.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-40" />
+      <div className="absolute inset-0 bg-background/35" />
       <div className="mx-auto grid max-w-7xl gap-px bg-border md:grid-cols-2">
-        <div className="bg-primary p-8">
+        <div className="relative bg-primary/90 p-8">
           <h3 className="text-4xl">24/7 Member Access</h3>
           <p className="mt-2 text-lg">Tap your RFID card, any hour, every day. The gym never closes.</p>
         </div>
-        <div className="bg-surface p-8">
+        <div className="relative bg-surface/90 p-8">
           <h3 className="text-4xl">Walk-ins: 8AM–10PM</h3>
           <p className="mt-2 text-lg text-muted-foreground">No membership? Drop in daily from 8:00 AM to 10:00 PM.</p>
         </div>
@@ -128,8 +129,11 @@ function Access() {
 
 function Membership() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24">
-      <div className="grid items-center gap-10 md:grid-cols-2">
+    <section className="relative isolate overflow-hidden border-b border-border">
+      <img src={courtPhoto.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-35" />
+      <div className="absolute inset-0 bg-background/75" />
+      <div className="relative mx-auto max-w-7xl px-5 py-24">
+        <div className="grid items-center gap-10 md:grid-cols-2">
         <div>
           <SectionTitle kicker="Membership" title="Pay once. Lift forever." />
           <p className="text-lg text-muted-foreground">One-time lifetime membership with your own RFID card. Unlock 24-hour access and member rates on everything — gym, training, courts.</p>
@@ -139,12 +143,12 @@ function Membership() {
             ))}
           </ul>
         </div>
-        <div className="relative border-2 border-primary bg-surface p-10 text-center">
-          <div className="chevrons absolute inset-x-0 top-0 h-3" />
+        <div className="relative border-2 border-primary bg-surface/95 p-10 text-center">
           <p className="font-display uppercase tracking-[0.3em] text-muted-foreground">Lifetime Membership + RFID Card</p>
           <p className="my-4 font-display text-8xl text-primary md:text-9xl">₱500</p>
           <p className="font-display text-xl uppercase">One-time. That's it.</p>
           <a href="#contact" className={`${btnRed} mt-8`}>Join Now</a>
+        </div>
         </div>
       </div>
     </section>
@@ -234,32 +238,36 @@ const programs = [
 
 function Programs() {
   return (
-    <section id="programs" className="mx-auto max-w-7xl px-5 py-24">
-      <SectionTitle kicker="Programs" title="Train. Play. Repeat." />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {programs.map((p, i) => (
-          <div key={p.t} className="group relative border border-border bg-surface p-7 transition-colors hover:border-primary">
-            <span className="font-display text-6xl text-primary/30 group-hover:text-primary">0{i + 1}</span>
-            <h3 className="mt-4 text-3xl">{p.t}</h3>
-            <p className="mt-3 text-muted-foreground">{p.d}</p>
-          </div>
-        ))}
+    <section id="programs" className="relative isolate overflow-hidden border-y border-border">
+      <img src={weightsPhoto.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-35" />
+      <div className="absolute inset-0 bg-background/80" />
+      <div className="relative mx-auto max-w-7xl px-5 py-24">
+        <SectionTitle kicker="Programs" title="Train. Play. Repeat." />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {programs.map((p, i) => (
+            <div key={p.t} className="group relative border border-border bg-surface/95 p-7 transition-colors hover:border-primary">
+              <span className="font-display text-6xl text-primary/30 group-hover:text-primary">0{i + 1}</span>
+              <h3 className="mt-4 text-3xl">{p.t}</h3>
+              <p className="mt-3 text-muted-foreground">{p.d}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-muted-foreground">Facilities: gym floor with power racks, plate-loaded machines & turf sled lane · basketball half court · pickleball court.</p>
       </div>
-      <p className="mt-8 text-muted-foreground">Facilities: gym floor with power racks, plate-loaded machines & turf sled lane · basketball half court · pickleball court.</p>
     </section>
   );
 }
 
 function Gallery() {
   return (
-    <section id="gallery" className="grit border-y border-border py-24">
+    <section id="gallery" className="border-y border-border bg-surface py-24">
       <div className="mx-auto max-w-7xl px-5">
         <SectionTitle kicker="Gallery" title="Inside the iron." />
         <div className="grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4">
-          <img src={gymFloor.url} alt="Gym floor with red machines" className="col-span-2 row-span-2 h-full w-full border border-border object-cover" />
-          <img src={weights.url} alt="Free weights and benches" className="col-span-2 h-full w-full border border-border object-cover" />
-          <img src={turf.url} alt="Turf sled lane" className="col-span-2 h-full w-full border border-border object-cover" />
-          <img src={court.url} alt="Intense Gym mural wall over the basketball and pickleball court" className="col-span-2 h-full w-full border border-border object-cover md:col-span-4" />
+          <img src={gymPhoto.url} alt="Gym floor and turf sled lane" className="col-span-2 row-span-2 h-full w-full border border-border object-cover" />
+          <img src={weightsPhoto.url} alt="Intense Gym court and mural" className="col-span-2 h-full w-full border border-border object-cover" />
+          <img src={courtPhoto.url} alt="Red power racks and plate-loaded machines" className="col-span-2 h-full w-full border border-border object-cover" />
+          <img src={racksPhoto.url} alt="Gym floor with weight-training equipment" className="col-span-2 h-full w-full border border-border object-cover md:col-span-4" />
         </div>
       </div>
     </section>
@@ -346,7 +354,6 @@ function Footer() {
         <div>
           <img src={logo.url} alt="Intense Gym logo" className="mb-3 h-24 w-24" />
           <p className="font-display text-3xl uppercase">Intense<span className="text-primary"> Gym</span></p>
-          <p className="font-display uppercase italic text-muted-foreground">Light Weight Baby</p>
         </div>
         <div className="text-muted-foreground">
           <p>{ADDRESS}</p>
