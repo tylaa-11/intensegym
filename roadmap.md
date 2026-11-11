@@ -1,0 +1,1 @@
+- [ ] Remove tagline text and replace low-resolution placeholders with the gym’s photos as polished page backgrounds; verify the result.
