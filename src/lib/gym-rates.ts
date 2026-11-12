@@ -1,7 +1,7 @@
 export type RateRow = { item: string; prices: string[] };
 export type RateCategory = { columns: string[]; rows: RateRow[] };
 
-export const describeRates: Record<string, RateCategory> = {
+export const describeRates = {
   Gym: {
     columns: ["Member · Monthly", "Non-member · Per session"],
     rows: [
@@ -37,4 +37,4 @@ export const describeRates: Record<string, RateCategory> = {
       { item: "Paddle rental", prices: ["Member ₱150 · Non-member ₱150"] },
     ],
   },
-};
+} satisfies Record<string, RateCategory>;
