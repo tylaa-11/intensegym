@@ -159,7 +159,7 @@ function Membership() {
 function Rates() {
   const tabs = Object.keys(describeRates);
   const [tab, setTab] = useState<string>(tabs[0] ?? "Gym");
-  const current = describeRates[tab] ?? describeRates.Gym;
+  const current = describeRates[tab] ?? describeRates["Gym"];
   return (
     <section id="rates" className="clip-angle-t bg-surface pb-24 pt-32">
       <div className="mx-auto max-w-5xl px-5">
