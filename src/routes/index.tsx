@@ -138,7 +138,7 @@ function Membership() {
           <SectionTitle kicker="Membership" title="Pay once. Lift forever." />
           <p className="text-lg text-muted-foreground">One-time lifetime membership with your own RFID card. Unlock 24-hour access and member rates on everything — gym, training, courts.</p>
           <ul className="mt-6 space-y-2 text-lg">
-            {["24-hour gym access", "₱1,300/month gym (₱1,000 students)", "Lower PT, basketball & pickleball rates"].map((t) => (
+            {["24-hour gym access", "₱1,500/month gym (₱1,300 students)", "Lower PT, basketball & pickleball rates"].map((t) => (
               <li key={t} className="flex gap-3"><span className="text-primary">▶</span>{t}</li>
             ))}
           </ul>
@@ -155,46 +155,54 @@ function Membership() {
   );
 }
 
-type Row = { item: string; member: string; non: string };
-const rates: Record<string, { rows: Row[]; note?: string }> = {
+type Row = { item: string; prices: string[] };
+type RateCategory = { columns: string[]; rows: Row[] };
+const rates: Record<string, RateCategory> = {
   Gym: {
+    columns: ["Member · Monthly", "Non-member · Per session"],
     rows: [
-      { item: "Gym Use", member: "₱1,300 / month", non: "₱150 / session" },
-      { item: "Student", member: "₱1,000 / month", non: "₱150 / session" },
+      { item: "Gym Use", prices: ["₱1,500 / month", "₱200 / session"] },
+      { item: "Student", prices: ["₱1,300 / month", "₱200 / session"] },
     ],
   },
   "Personal Training": {
+    columns: ["Price"],
     rows: [
-      { item: "10 Sessions", member: "₱2,000", non: "—" },
-      { item: "Per Session", member: "₱250", non: "₱300" },
+      { item: "Member · 30 days", prices: ["₱5,000"] },
+      { item: "Member · 3 months", prices: ["₱12,000"] },
+      { item: "Member · 6 months", prices: ["₱25,000"] },
+      { item: "PT per session", prices: ["₱300"] },
     ],
   },
   Basketball: {
+    columns: ["Rate"],
     rows: [
-      { item: "Half-Court / Hour", member: "₱250", non: "₱300" },
-      { item: "Coaching / Session", member: "₱300", non: "₱300" },
-      { item: "Coaching (10 Sessions)", member: "₱2,500", non: "₱2,500" },
+      { item: "Half-court fee / hour", prices: ["Member ₱300 · Non-member ₱350"] },
+      { item: "Coaching / session", prices: ["₱400"] },
+      { item: "Coaching · 10 sessions", prices: ["₱3,000"] },
     ],
   },
   Pickleball: {
+    columns: ["Rate"],
     rows: [
-      { item: "Court / Hour (max 6 pax)", member: "₱300", non: "₱350" },
-      { item: "Excess of 6 pax", member: "₱100 / head", non: "₱100 / head" },
-      { item: "Coaching (2 hrs, 2 pax)", member: "₱900 / head", non: "₱900 / head" },
-      { item: "Group Coaching (2 hrs, 6 pax)", member: "₱400 / head", non: "₱400 / head" },
-      { item: "Paddle Rental", member: "₱150", non: "₱150" },
+      { item: "Court fee / hour · max 6 pax", prices: ["Member ₱300 · Non-member ₱350"] },
+      { item: "Over 6 pax", prices: ["₱100 / head · both"] },
+      { item: "Solo coaching · 2 hours", prices: ["₱900 / head"] },
+      { item: "Coaching · 2 hours, 2 pax", prices: ["₱900 / head"] },
+      { item: "Group coaching · 2 hours, 6 pax", prices: ["₱600 / head"] },
+      { item: "Paddle rental", prices: ["Member ₱150 · Non-member ₱150"] },
     ],
   },
 };
 
 function Rates() {
   const tabs = Object.keys(rates);
-  const current = rates[tabs[0] as string]!;
   const [tab, setTab] = useState<string>(tabs[0] ?? "Gym");
+  const current = rates[tab] ?? rates.Gym;
   return (
     <section id="rates" className="clip-angle-t bg-surface pb-24 pt-32">
       <div className="mx-auto max-w-5xl px-5">
-        <SectionTitle kicker="Rates" title="No fluff. Just prices." />
+        <SectionTitle kicker="Rates" title="Current rates." />
         <div className="mb-6 flex flex-wrap gap-2">
           {tabs.map((t) => (
             <button key={t} onClick={() => setTab(t)}
@@ -208,16 +216,16 @@ function Rates() {
             <thead>
               <tr className="border-b border-border font-display uppercase tracking-wider">
                 <th className="p-4">{tab}</th>
-                <th className="p-4 text-primary">Member</th>
-                <th className="p-4 text-muted-foreground">Non-Member</th>
+                {current.columns.map((column) => <th key={column} className="p-4 text-primary">{column}</th>)}
               </tr>
             </thead>
             <tbody>
-              {(rates[tab] ?? current).rows.map((r: Row) => (
+              {current.rows.map((r) => (
                 <tr key={r.item} className="border-b border-border last:border-0">
                   <td className="p-4 font-semibold">{r.item}</td>
-                  <td className="p-4 font-display text-2xl text-primary">{r.member}</td>
-                  <td className="p-4 font-display text-2xl text-muted-foreground">{r.non}</td>
+                  {r.prices.map((price, index) => (
+                    <td key={`${r.item}-${index}`} className={`p-4 font-display text-xl ${index === 0 ? "text-primary" : "text-muted-foreground"}`}>{price}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -230,7 +238,7 @@ function Rates() {
 }
 
 const programs = [
-  { t: "Personal Training", d: "One-on-one sessions to sharpen form and push your limits. Single sessions or a 10-session pack." },
+  { t: "Personal Training", d: "One-on-one sessions with 30-day, 3-month, and 6-month options, or per-session training." },
   { t: "Basketball Coaching", d: "Skill sessions on our half court. Per session or a 10-session program." },
   { t: "Pickleball Coaching", d: "2-hour coaching for pairs, or group coaching for up to 6 players." },
   { t: "Paddle Rental", d: "No paddle? No problem. Rent one at the court for ₱150." },
