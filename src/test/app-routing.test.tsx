@@ -19,7 +19,7 @@ describe("App routing", () => {
 
 describe("updated Intense Gym rates", () => {
   it("uses the uploaded sheet's gym and student prices", () => {
-    const gym = describeRates.Gym.rows;
+    const gym = describeRates["Gym"].rows;
     expect(gym.map((row) => row.prices)).toEqual([
       ["₱1,500 / month", "₱200 / session"],
       ["₱1,300 / month", "₱200 / session"],
@@ -31,12 +31,12 @@ describe("updated Intense Gym rates", () => {
     ]);
   });
   it("uses the uploaded sheet's basketball prices", () => {
-    expect(describeRates.Basketball.rows.map((row) => row.prices)).toEqual([
+    expect(describeRates["Basketball"].rows.map((row) => row.prices)).toEqual([
       ["Member ₱300 · Non-member ₱350"], ["₱400"], ["₱3,000"],
     ]);
   });
   it("includes solo pickleball coaching and the group coaching rate", () => {
-    expect(describeRates.Pickleball.rows.map((row) => row.prices)).toContainEqual(["₱900 / head"]);
-    expect(describeRates.Pickleball.rows.map((row) => row.prices)).toContainEqual(["₱600 / head"]);
+    expect(describeRates["Pickleball"].rows.map((row) => row.prices)).toContainEqual(["₱900 / head"]);
+    expect(describeRates["Pickleball"].rows.map((row) => row.prices)).toContainEqual(["₱600 / head"]);
   });
 });
