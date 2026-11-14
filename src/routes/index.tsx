@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { describeRates } from "@/lib/gym-rates";
-import gymPhoto from "@/assets/intense-photo-refresh/gym-floor.asset.json";
 import racksPhoto from "@/assets/intense-photo-refresh/court.asset.json";
 import courtPhoto from "@/assets/intense-photo-refresh/mural.asset.json";
 import weightsPhoto from "@/assets/intense-photo-refresh/weights.asset.json";
@@ -71,10 +70,10 @@ function Nav() {
           ))}
         </nav>
         <a href={PHONE} className={`${btnRed} hidden !px-5 !py-2 !text-base md:inline-flex`}>Call Us</a>
-        <button className="font-display text-2xl md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? "✕" : "☰"}</button>
+        <button type="button" className="font-display text-2xl md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Menu"} aria-expanded={open} aria-controls="mobile-navigation">{open ? "✕" : "☰"}</button>
       </div>
       {open && (
-        <nav className="flex flex-col border-t border-border px-5 py-3 md:hidden">
+        <nav id="mobile-navigation" className="flex flex-col border-t border-border px-5 py-3 md:hidden">
           {nav.map(([l, h]) => (
             <a key={h} href={h} onClick={() => setOpen(false)} className="py-3 font-display text-xl uppercase">{l}</a>
           ))}
@@ -87,7 +86,7 @@ function Nav() {
 function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden border-b border-border py-20 md:py-28">
-      <img src={gymPhoto.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-45" />
+      <img src={weightsPhoto.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-45" />
       <div className="absolute inset-0 bg-background/55" />
       <div className="relative mx-auto max-w-7xl px-5">
         <div className="max-w-4xl">
@@ -166,18 +165,18 @@ function Rates() {
         <SectionTitle kicker="Rates" title="Current rates." />
         <div className="mb-6 flex flex-wrap gap-2">
           {tabs.map((t) => (
-            <button key={t} onClick={() => setTab(t)}
+            <button type="button" key={t} onClick={() => setTab(t)} aria-pressed={t === tab}
               className={`clip-btn px-5 py-2 font-display uppercase tracking-wider ${t === tab ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground hover:text-foreground"}`}>
               {t}
             </button>
           ))}
         </div>
-        <div className="overflow-x-auto border border-border bg-background">
+        <div className="hidden overflow-x-auto border border-border bg-background sm:block">
           <table className="w-full min-w-[480px] text-left">
             <thead>
               <tr className="border-b border-border font-display uppercase tracking-wider">
-                <th className="p-4">{tab}</th>
-                {current.columns.map((column) => <th key={column} className="p-4 text-primary">{column}</th>)}
+                <th scope="col" className="p-4">{tab}</th>
+                {current.columns.map((column) => <th scope="col" key={column} className="p-4 text-primary">{column}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -191,6 +190,21 @@ function Rates() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="space-y-3 sm:hidden">
+          {current.rows.map((row) => (
+            <article key={row.item} className="border border-border bg-background p-4">
+              <h3 className="text-xl">{row.item}</h3>
+              <dl className="mt-3 space-y-3">
+                {row.prices.map((price, index) => (
+                  <div key={`${row.item}-${index}`} className="border-t border-border pt-2">
+                    <dt className="text-sm text-muted-foreground">{current.columns[index] ?? "Rate"}</dt>
+                    <dd className="mt-1 break-words font-display text-lg text-primary">{price}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
         </div>
         <p className="mt-4 text-sm text-muted-foreground">Lifetime Membership with RFID Card: ₱500 one-time.</p>
       </div>
@@ -233,10 +247,9 @@ function Gallery() {
       <div className="mx-auto max-w-7xl px-5">
         <SectionTitle kicker="Gallery" title="Inside the iron." />
         <div className="grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4">
-          <img src={gymPhoto.url} alt="Gym floor and turf sled lane" className="col-span-2 row-span-2 h-full w-full border border-border object-cover" />
-          <img src={weightsPhoto.url} alt="Intense Gym court and mural" className="col-span-2 h-full w-full border border-border object-cover" />
-          <img src={courtPhoto.url} alt="Red power racks and plate-loaded machines" className="col-span-2 h-full w-full border border-border object-cover" />
-          <img src={racksPhoto.url} alt="Gym floor with weight-training equipment" className="col-span-2 h-full w-full border border-border object-cover md:col-span-4" />
+          <img src={weightsPhoto.url} alt="Free-weights area with benches and machines" className="col-span-2 row-span-2 h-full w-full border border-border object-cover" />
+          <img src={courtPhoto.url} alt="Pickleball court beside the Intense Gym mural" className="col-span-2 h-full w-full border border-border object-cover" />
+          <img src={racksPhoto.url} alt="Red power racks and plate-loaded machines" className="col-span-2 h-full w-full border border-border object-cover" />
         </div>
       </div>
     </section>
@@ -270,17 +283,18 @@ function Contact() {
   return (
     <div id="contact" className="border border-border bg-surface p-8">
       <h3 className="text-4xl">Send an Inquiry</h3>
+      <p className="mt-3 text-sm text-muted-foreground">Online inquiries aren’t connected yet. Call {PHONE_LABEL} to contact the gym.</p>
       {sent ? (
-        <p className="mt-6 text-lg">Got it! We'll get back to you. Want it faster? <a href={PHONE} className="text-primary underline">Call {PHONE_LABEL}</a>.</p>
+        <p className="mt-6 text-lg">No message was sent. Please call <a href={PHONE} className="text-primary underline">{PHONE_LABEL}</a> to contact the gym.</p>
       ) : (
         <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
-          <div><input name="name" placeholder="Name" className={input} maxLength={100} />{errors["name"] && <p className="mt-1 text-sm text-primary">{errors["name"]}</p>}</div>
-          <div><input name="phone" type="tel" placeholder="Phone" className={input} maxLength={20} />{errors["phone"] && <p className="mt-1 text-sm text-primary">{errors["phone"]}</p>}</div>
-          <select name="interest" className={input} defaultValue="Membership">
+          <div><input name="name" aria-label="Name" placeholder="Name" className={input} maxLength={100} />{errors["name"] && <p className="mt-1 text-sm text-primary">{errors["name"]}</p>}</div>
+          <div><input name="phone" type="tel" aria-label="Phone" placeholder="Phone" className={input} maxLength={20} />{errors["phone"] && <p className="mt-1 text-sm text-primary">{errors["phone"]}</p>}</div>
+          <select name="interest" aria-label="Interest" className={input} defaultValue="Membership">
             {["Membership", "Personal Training", "Basketball", "Pickleball"].map((o) => <option key={o}>{o}</option>)}
           </select>
-          <textarea name="message" rows={4} placeholder="Message" className={input} maxLength={1000} />
-          <button type="submit" className={`${btnRed} w-full`}>Send</button>
+          <textarea name="message" aria-label="Message" rows={4} placeholder="Message" className={input} maxLength={1000} />
+          <button type="submit" className={`${btnRed} w-full`}>Check Inquiry</button>
         </form>
       )}
     </div>
