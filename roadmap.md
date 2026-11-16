@@ -1,2 +1,3 @@
 - [x] Remove tagline text and replace low-resolution placeholders with the gym’s photos as polished page backgrounds.
 - [x] Update the pricing section from the uploaded rate sheet and verify the displayed prices.
+- [x] Add the Google Maps rating and review excerpts in a layout that matches the existing page.

@@ -256,6 +256,74 @@ function Gallery() {
   );
 }
 
+const googleReviews = [
+  {
+    author: "Austin",
+    date: "6 months ago",
+    text: "Absolutely great gym. The price are reasonable too! I really liked working out here with my friends, and the equipment they have are so good.",
+    authorUrl: "https://www.google.com/maps/contrib/107241594075017769655/reviews",
+  },
+  {
+    author: "Cris D",
+    date: "a month ago",
+    text: "Honestly, for a small gym, it’s actually good for its price! You got what you need except treadmill but that’s fine! I think there’s a treadmill but idk if it was working haha",
+    authorUrl: "https://www.google.com/maps/contrib/113331476651556504251/reviews",
+  },
+  {
+    author: "hiroyuki heike",
+    date: "2 years ago",
+    text: "They have great fitness equipment, great staff, and delicious protein smoothies.",
+    authorUrl: "https://www.google.com/maps/contrib/100441869408962787487/reviews",
+  },
+  {
+    author: "Crazy MLG Macky",
+    date: "3 months ago",
+    text: "TOP NOTCH EQUIPMENT!!!",
+    authorUrl: "https://www.google.com/maps/contrib/106413975074724528992/reviews",
+  },
+  {
+    author: "O'llen So",
+    date: "2 years ago",
+    text: "Good equipment,good lighting,friendly people",
+    authorUrl: "https://www.google.com/maps/contrib/108162500825735685514/reviews",
+  },
+];
+
+function Reviews() {
+  return (
+    <section id="reviews" className="border-y border-border bg-surface py-24">
+      <div className="mx-auto max-w-7xl px-5">
+        <div className="grid gap-10 lg:grid-cols-[minmax(220px,0.7fr)_2fr] lg:gap-14">
+          <div>
+            <SectionTitle kicker="Google Reviews" title="Rated by visitors." />
+            <div className="border-l-4 border-primary pl-5">
+              <p className="font-display text-6xl text-foreground">4.9<span className="text-2xl text-muted-foreground"> / 5</span></p>
+              <p className="mt-2 text-primary" aria-label="Rated 4.9 out of 5 stars">★★★★★</p>
+              <p className="mt-2 text-muted-foreground">10 Google reviews</p>
+              <a href="https://maps.app.goo.gl/i768JDvGm7iPAyq26" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex font-display uppercase text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-primary">
+                See all on Google Maps
+              </a>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {googleReviews.map((review) => (
+              <article key={review.author} className="flex min-h-52 flex-col border border-border bg-background p-5">
+                <p className="text-primary" aria-label="5 out of 5 stars">★★★★★</p>
+                <p className="mt-4 flex-1 text-foreground">“{review.text}”</p>
+                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-border pt-3 text-sm">
+                  <a href={review.authorUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline decoration-border underline-offset-4 hover:text-primary">{review.author}</a>
+                  <span className="text-muted-foreground">{review.date}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <p className="mt-5 text-right text-xs text-muted-foreground">Reviews and ratings from Google Maps.</p>
+      </div>
+    </section>
+  );
+}
+
 const schema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
   phone: z.string().trim().min(7, "Enter a valid phone").max(20).regex(/^[0-9+()\-\s]+$/, "Enter a valid phone"),
@@ -363,6 +431,7 @@ function Index() {
         <Rates />
         <Programs />
         <Gallery />
+        <Reviews />
         <Visit />
       </main>
       <Footer />
