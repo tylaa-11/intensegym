@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep AI Gateway inference and prompts on a TanStack server streaming endpoint because chat responses stream to the browser and must not expose server credentials.
